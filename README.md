@@ -46,11 +46,27 @@ who turn glass off.
 
 ## Install
 
+The package is private: it is not on pub.dev. Add it from the ThyTech
+GitHub repository (your GitHub account needs access to it):
+
 ```sh
-flutter pub add thy_liquid_glass
+flutter pub add 'thy_liquid_glass:{"git":{"url":"https://github.com/ThyTech/thy_liquid_glass.git","ref":"main"}}'
 ```
 
-The lens shader is declared by the package; the app needs nothing else.
+or in `pubspec.yaml`:
+
+```yaml
+dependencies:
+  thy_liquid_glass:
+    git:
+      url: https://github.com/ThyTech/thy_liquid_glass.git
+      ref: main          # or a tag / commit to pin a version
+```
+
+`flutter pub upgrade thy_liquid_glass` fetches the latest commit of `ref`.
+On CI, give the build access to the repository (e.g. a deploy key or a
+token in the git URL). The lens shader is declared by the package; the app
+needs nothing else.
 
 ## Setup
 
@@ -157,6 +173,51 @@ Scaffold(
 );
 ```
 
+## Sheets and dialogs
+
+```dart
+showAppModalBottomSheet<void>(
+  context: context,
+  isScrollControlled: true,
+  showDragHandle: false,               // the header draws the handle
+  builder: (context) => const MySheet(),
+);
+
+// In MySheet: the header starts at the sheet's top edge. The close button
+// sits concentric in the top right corner; the title is centered on it.
+final titleStyle = Theme.of(context).textTheme.titleLarge;
+Stack(
+  children: [
+    Padding(
+      padding: EdgeInsets.fromLTRB(
+        20,
+        GlassSheetCloseButton.titleTopFor(context, titleStyle),
+        GlassSheetCloseButton.trailingSpace,
+        16,
+      ),
+      child: Text('Filters', style: titleStyle),
+    ),
+    Positioned(
+      top: 0,
+      left: 0,
+      right: 0,
+      child: GlassSheetSurface.dragHandle(dark: dark),
+    ),
+    Positioned(
+      top: GlassSheetCloseButton.inset,
+      right: GlassSheetCloseButton.inset,
+      child: const GlassSheetCloseButton(tooltip: 'Close'),
+    ),
+  ],
+);
+
+showAppDialog<void>(context: context, builder: (context) => AlertDialog(...));
+```
+
+Use `showAppModalBottomSheet` / `showAppDialog` instead of
+`showModalBottomSheet` / `showDialog`: the sheet floats as glass and the
+dialog blurs only the page right behind it.
+
 ## Settings sheet
 
 ```dart
@@ -206,3 +267,9 @@ language), all under a fully glass nav bar.
 ```sh
 cd example && flutter run
 ```
+
+## License
+
+Copyright (c) 2026 ThyTech. All rights reserved. Using, copying or
+distributing this package needs written permission from ThyTech; see
+[LICENSE](LICENSE).
