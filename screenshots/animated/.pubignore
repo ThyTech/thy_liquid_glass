@@ -1,0 +1,2 @@
+# Animated previews are linked from README by URL; keep them out of the package archive.
+*.gif

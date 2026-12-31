@@ -44,6 +44,26 @@ who turn glass off.
   SharedPreferences (`GlassAppearanceController`, `GlassAppearanceSheet`,
   English + Indonesian texts).
 
+## Preview
+
+Screens from the example app, light and dark side by side (iPhone 15
+simulator, Transparency 100%).
+
+<table>
+<tr>
+<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/sticky-header.gif" width="240" alt="Content scrolls under the glass header"><br><sub>Content scrolls under the glass header</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/nav-lens.gif" width="240" alt="Nav bar lens moving between tabs"><br><sub>Nav bar lens moving between tabs</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/controls.gif" width="240" alt="Segmented control, switches and sliders"><br><sub>Segmented control, switches and sliders</sub></td>
+</tr>
+</table>
+
+<table>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/explore.webp" width="380" alt="Explore: sticky glass header and search"><br><sub>Explore: sticky glass header and search</sub></td><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/filters.webp" width="380" alt="Filters sheet with close button"><br><sub>Filters sheet with close button</sub></td></tr>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/detail.webp" width="380" alt="Detail page with floating reserve bar"><br><sub>Detail page with floating reserve bar</sub></td><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/saved.webp" width="380" alt="Saved list"><br><sub>Saved list</sub></td></tr>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/controls.webp" width="380" alt="Controls: segmented, switch, slider, buttons"><br><sub>Controls: segmented, switch, slider, buttons</sub></td><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/settings.webp" width="380" alt="Settings"><br><sub>Settings</sub></td></tr>
+<tr><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/appearance.webp" width="380" alt="Appearance sheet"><br><sub>Appearance sheet</sub></td><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/dialog.webp" width="380" alt="Glass dialog"><br><sub>Glass dialog</sub></td></tr>
+</table>
+
 ## Install
 
 ```sh

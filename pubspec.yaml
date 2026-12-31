@@ -8,6 +8,24 @@ environment:
   sdk: ">=3.8.0 <4.0.0"
   flutter: ">=3.32.0"
 
+screenshots:
+  - description: "Explore: sticky glass header and search (light and dark)"
+    path: screenshots/explore.webp
+  - description: "Filters sheet with close button (light and dark)"
+    path: screenshots/filters.webp
+  - description: "Detail page with floating reserve bar (light and dark)"
+    path: screenshots/detail.webp
+  - description: "Saved list (light and dark)"
+    path: screenshots/saved.webp
+  - description: "Controls: segmented, switch, slider, buttons (light and dark)"
+    path: screenshots/controls.webp
+  - description: "Settings (light and dark)"
+    path: screenshots/settings.webp
+  - description: "Appearance sheet (light and dark)"
+    path: screenshots/appearance.webp
+  - description: "Glass dialog (light and dark)"
+    path: screenshots/dialog.webp
+
 topics:
   - glassmorphism
   - liquid-glass
