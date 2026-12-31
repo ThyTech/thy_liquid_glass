@@ -156,6 +156,9 @@ class _GlassAppearanceSheetState extends State<GlassAppearanceSheet> {
           ],
         );
 
+        final titleStyle = Theme.of(context).textTheme.titleLarge?.copyWith(
+          fontWeight: FontWeight.bold,
+        );
         // Fixed title; only the sections scroll and sink under the title
         // glass. The listener keeps the sheet's own scrolled-under bar off.
         final Widget content = SafeArea(
@@ -169,19 +172,29 @@ class _GlassAppearanceSheetState extends State<GlassAppearanceSheet> {
               glassUnderHeader: true,
               divider: true,
               transparency: _draft,
-              header: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+              // Close button concentric in the top right corner, the title
+              // centered on it.
+              header: Stack(
                 children: [
-                  GlassSheetSurface.dragHandle(dark: isDark),
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                    child: Text(
-                      s.title,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                    padding: EdgeInsets.fromLTRB(
+                      20,
+                      GlassSheetCloseButton.titleTopFor(context, titleStyle),
+                      GlassSheetCloseButton.trailingSpace,
+                      16,
                     ),
+                    child: Text(s.title, style: titleStyle),
+                  ),
+                  Positioned(
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    child: GlassSheetSurface.dragHandle(dark: isDark),
+                  ),
+                  Positioned(
+                    top: GlassSheetCloseButton.inset,
+                    right: GlassSheetCloseButton.inset,
+                    child: GlassSheetCloseButton(tooltip: s.close),
                   ),
                 ],
               ),

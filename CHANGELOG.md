@@ -76,6 +76,12 @@
   bar's height, 24–48 dp; `GlassBar.lensDepthFor`, `GlassBar(lensDepth:)`)
   instead of a fixed 24 dp, so content entering bends as visibly as behind
   the nav bar.
+* `GlassSheetCloseButton`: the close button of floating glass sheets, a
+  44 dp glass circle concentric in the sheet's top right corner (16 dp from
+  the top and the side), with `titleTopFor` to center a title on it and
+  `GlassSheetSurface.dragHandleExtent`. The Appearance sheet has one
+  (`GlassAppearanceStrings.close`, "Tutup" / "Close"; optional, defaults to
+  "Close" for custom strings).
 * `GlassSinkHeader` (overlay header) masks its body only while the content
   fades under the title. It always pushed a mask layer before, so glass in
   the body (segmented thumb, slider thumb, buttons) blurred only the

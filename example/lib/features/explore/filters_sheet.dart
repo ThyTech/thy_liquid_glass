@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:flutter/material.dart';
 import 'package:thy_liquid_glass/thy_liquid_glass.dart';
 
@@ -33,16 +31,6 @@ class _FiltersSheetState extends State<FiltersSheet> {
 
   int get _count => sampleStays.where(_f.matches).length;
 
-  /// Close button: a 44 dp glass circle whose center lies on the center of
-  /// the floating sheet's corner arc (radius 38), so it sits concentric in
-  /// the top right corner, 16 dp from the top and the side.
-  static const double _closeSize = 44;
-  static final double _closeInset =
-      GlassSheetSurface.floatingRadius.topRight.x - _closeSize / 2;
-
-  /// Height of the drag handle row drawn at the top of the header.
-  static const double _handleRow = 23;
-
   void _update(StayFilter f) => setState(() => _f = f);
 
   @override
@@ -61,14 +49,7 @@ class _FiltersSheetState extends State<FiltersSheet> {
       fontWeight: FontWeight.w700,
       color: ink,
     );
-    // Title line centered on the close button, never under the handle.
-    final titleLine =
-        MediaQuery.textScalerOf(context).scale(titleStyle?.fontSize ?? 24) *
-        (titleStyle?.height ?? 1.2);
-    final titleTop = math.max(
-      _handleRow,
-      _closeInset + _closeSize / 2 - titleLine / 2,
-    );
+    final titleTop = GlassSheetCloseButton.titleTopFor(context, titleStyle);
 
     Widget group(String title, Widget child, {Widget? trailing}) => Padding(
       padding: const EdgeInsets.only(bottom: AppSpace.section),
@@ -105,7 +86,7 @@ class _FiltersSheetState extends State<FiltersSheet> {
               padding: EdgeInsets.fromLTRB(
                 AppSpace.page + 4,
                 titleTop,
-                _closeInset + _closeSize + AppSpace.tight,
+                GlassSheetCloseButton.trailingSpace,
                 AppSpace.group,
               ),
               child: Column(
@@ -126,19 +107,9 @@ class _FiltersSheetState extends State<FiltersSheet> {
               child: GlassSheetSurface.dragHandle(dark: dark),
             ),
             Positioned(
-              top: _closeInset,
-              right: _closeInset,
-              child: IconButton(
-                tooltip: s.close,
-                onPressed: () => Navigator.pop(context),
-                style: IconButton.styleFrom(
-                  fixedSize: const Size.square(_closeSize),
-                  minimumSize: const Size.square(_closeSize),
-                  padding: EdgeInsets.zero,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
-                icon: const Icon(Icons.close_rounded, size: 22),
-              ),
+              top: GlassSheetCloseButton.inset,
+              right: GlassSheetCloseButton.inset,
+              child: GlassSheetCloseButton(tooltip: s.close),
             ),
           ],
         ),

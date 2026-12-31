@@ -602,14 +602,20 @@ class GlassSheetSurface extends StatelessWidget {
   /// punya inset sendiri dan tidak berubah.
   static const double minBottomGap = 12;
 
+  static const double _handleTop = 10, _handleHeight = 5, _handleBottom = 8;
+
+  /// Height of the [dragHandle] row, its margins included.
+  static const double dragHandleExtent =
+      _handleTop + _handleHeight + _handleBottom;
+
   /// Garis pegangan sheet ([showHandle]). Publik agar sheet yang
   /// menggambarnya sendiri di dalam isinya (mis. Pengaturan > Tampilan,
   /// agar kaca judul menutup sampai tepi atas sheet) tampak sama persis.
   static Widget dragHandle({required bool dark}) => Center(
     child: Container(
       width: 36,
-      height: 5,
-      margin: const EdgeInsets.only(top: 10, bottom: 8),
+      height: _handleHeight,
+      margin: const EdgeInsets.only(top: _handleTop, bottom: _handleBottom),
       decoration: BoxDecoration(
         color: (dark ? Colors.white : Colors.black).withValues(alpha: 0.22),
         borderRadius: BorderRadius.circular(3),
@@ -1143,4 +1149,61 @@ class _RenderDialogBackdrop extends RenderProxyBox {
     _backdrop.layer = null;
     super.dispose();
   }
+}
+
+/// Close button of a floating glass sheet ([GlassSheetSurface.floating]): a
+/// glass circle ([size]) for the sheet's top right corner, [inset] from the
+/// top and the side, where it is concentric with the corner (its center on
+/// the center of the corner arc), like iOS 26 sheets. Place it with
+/// `Positioned(top: inset, right: inset)` in a header that starts at the
+/// sheet's top edge (draw [GlassSheetSurface.dragHandle] in that header and
+/// open the sheet without its own handle), and start the title at
+/// [titleTopFor] so its first line is centered on the button.
+class GlassSheetCloseButton extends StatelessWidget {
+  const GlassSheetCloseButton({
+    super.key,
+    required this.tooltip,
+    this.onPressed,
+  });
+
+  /// Tooltip and screen reader label, e.g. "Close".
+  final String tooltip;
+
+  /// Null: closes the sheet ([Navigator.maybePop]).
+  final VoidCallback? onPressed;
+
+  /// Diameter of the button (dp), a full touch target.
+  static const double size = 44;
+
+  /// Gap from the top and from the side of the sheet (dp).
+  static final double inset =
+      GlassSheetSurface.floatingRadius.topRight.x - size / 2;
+
+  /// Space to keep free on the right of a title beside the button.
+  static final double trailingSpace = inset + size + 8;
+
+  /// Top padding of a title in [style] so its first line is centered on the
+  /// button, never under the drag handle (large text sizes).
+  static double titleTopFor(BuildContext context, TextStyle? style) {
+    final line =
+        MediaQuery.textScalerOf(context).scale(style?.fontSize ?? 22) *
+        (style?.height ?? 1.2);
+    return math.max(
+      GlassSheetSurface.dragHandleExtent,
+      inset + size / 2 - line / 2,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    tooltip: tooltip,
+    onPressed: onPressed ?? () => Navigator.maybePop(context),
+    style: IconButton.styleFrom(
+      fixedSize: const Size.square(size),
+      minimumSize: const Size.square(size),
+      padding: EdgeInsets.zero,
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    ),
+    icon: const Icon(Icons.close_rounded, size: 22),
+  );
 }

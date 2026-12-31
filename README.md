@@ -34,7 +34,8 @@ who turn glass off.
 - **Sheets and dialogs**: `showAppModalBottomSheet`, `showAppDialog`,
   `GlassSheetSurface`. Glass sheets float like iOS 26 sheets (8 dp from
   the sides and bottom, all corners rounded); `floating: false` keeps the
-  edge-to-edge sheet.
+  edge-to-edge sheet. `GlassSheetCloseButton` is the close button that sits
+  concentric in a floating sheet's top right corner.
 - **Sticky and sinking headers**: `GlassStickyHeader`, `GlassBar`,
   `GlassSinkHeader`.
 - **Progress**: `GlassProgressBar` (determinate and indeterminate).

@@ -25,6 +25,7 @@ class GlassAppearanceStrings {
     required this.blurHint,
     required this.blurAutoOn,
     required this.blurAutoOff,
+    this.close = 'Close',
   });
 
   final String title;
@@ -49,6 +50,9 @@ class GlassAppearanceStrings {
   final String blurAutoOn;
   final String blurAutoOff;
 
+  /// Label of the sheet's close button.
+  final String close;
+
   static GlassAppearanceStrings of(BuildContext context) =>
       Localizations.maybeLocaleOf(context)?.languageCode == 'id' ? id : en;
 
@@ -71,6 +75,7 @@ class GlassAppearanceStrings {
     transparencyCurrent: (p) => 'Dipakai sekarang: $p%',
     apply: 'Terapkan',
     cancel: 'Batal',
+    close: 'Tutup',
     blur: 'Efek blur',
     blurAuto: 'Otomatis',
     blurOn: 'Nyala',
@@ -101,6 +106,7 @@ class GlassAppearanceStrings {
     transparencyCurrent: (p) => 'In use: $p%',
     apply: 'Apply',
     cancel: 'Cancel',
+    close: 'Close',
     blur: 'Blur effect',
     blurAuto: 'Auto',
     blurOn: 'On',

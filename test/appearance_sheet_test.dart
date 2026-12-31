@@ -46,6 +46,28 @@ void main() {
   double sheetHeight(WidgetTester tester) =>
       tester.getSize(find.byType(GlassSheetSurface)).height;
 
+  testWidgets('close button sits concentric in the corner and closes', (
+    tester,
+  ) async {
+    await open(tester, mode: ThemeMode.light, locale: const Locale('id'));
+    final button = find.byType(GlassSheetCloseButton);
+    expect(button, findsOneWidget);
+    expect(find.byTooltip('Tutup'), findsOneWidget);
+    final sheet = tester.getRect(find.byType(GlassSheetSurface));
+    final rect = tester.getRect(button);
+    // 16 dp from the top and the side of the glass (the surface's box
+    // includes the floating margin): concentric with the 38 dp corner.
+    expect(
+      sheet.right - GlassSheetSurface.floatingMargin - rect.right,
+      closeTo(GlassSheetCloseButton.inset, 0.5),
+    );
+    expect(rect.top - sheet.top, closeTo(GlassSheetCloseButton.inset, 0.5));
+    expect(rect.width, GlassSheetCloseButton.size);
+    await tester.tap(button);
+    await tester.pumpAndSettle();
+    expect(find.byType(GlassSheetSurface), findsNothing);
+  });
+
   for (final mode in [ThemeMode.light, ThemeMode.dark]) {
     for (final size in const [
       Size(360, 640),
