@@ -248,14 +248,14 @@ abstract final class LiquidGlassTheme {
       dialogTheme: t.dialogTheme.copyWith(
         elevation: 0,
         surfaceTintColor: Colors.transparent,
-        // Glass: the fill of the Transparency setting, like glass cards
-        // and modal sheets, so the page shows through (`showAppDialog`
-        // blurs the page right behind it, down to a light floor). Without
-        // blur the dialog is solid so its text stays readable.
+        // Glass: the modal glass, like modal sheets (the Transparency up
+        // to 96%), so the page shows through (`showAppDialog` blurs the
+        // page right behind it). Without blur the dialog is solid so its
+        // text stays readable.
         backgroundColor: solid || !appearance.blurOn
             ? GlassMaterial.base(dark: isDark)
             : (isDark ? GlassColors.darkBackground : Colors.white).withValues(
-                alpha: GlassMaterial.fill,
+                alpha: appearance.modalFill,
               ),
         // Glass: the same edge as glass cards (light along the top, soft
         // shade along the bottom), not a full outline.

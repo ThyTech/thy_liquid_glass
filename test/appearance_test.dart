@@ -38,6 +38,20 @@ void main() {
       }
     });
 
+    test('modal glass follows Transparency up to 96% and stays there', () {
+      for (final t in [96, 97, 98, 99, 100]) {
+        final a = GlassAppearance(transparency: t);
+        expect(a.modalFill, closeTo(0.24, 1e-9));
+        expect(a.modalBlurScale, GlassAppearance.blurScaleAt(96));
+      }
+      const solidest = GlassAppearance(transparency: 90);
+      expect(solidest.modalFill, closeTo(0.30, 1e-9));
+      expect(solidest.modalBlurScale, closeTo(1, 1e-9));
+      // At 100% fixed headers and bars stay clearer than modals.
+      const clear = GlassAppearance(transparency: 100);
+      expect(clear.modalBlurScale, greaterThan(clear.stickyBlurScale));
+    });
+
     test('blur: auto is off on low-end devices, never in Standard', () {
       expect(const GlassAppearance().blurOn, isTrue);
       GlassDevice.isLowEnd = true;
@@ -124,6 +138,7 @@ void main() {
     expect(GlassMaterial.fill, closeTo(0.10, 1e-9));
     // Overlay glass: the theme tint plus the Transparency fill.
     expect(GlassMaterial.barFill, closeTo(0.30, 1e-9));
+    expect(GlassMaterial.modalFill, closeTo(0.30, 1e-9));
 
     await c.setLook(GlassLook.standard);
     await tester.pump();

@@ -59,7 +59,9 @@ void applyGlassAppearance(GlassAppearance appearance) {
       GlassMaterial.fill == appearance.glassFill &&
       GlassMaterial.blurScale == appearance.glassBlurScale &&
       GlassMaterial.barFill == appearance.stickyFill &&
-      GlassMaterial.barBlurScale == appearance.stickyBlurScale) {
+      GlassMaterial.barBlurScale == appearance.stickyBlurScale &&
+      GlassMaterial.modalFill == appearance.modalFill &&
+      GlassMaterial.modalBlurScale == appearance.modalBlurScale) {
     return;
   }
   GlassMaterial.solid = solid;
@@ -67,6 +69,8 @@ void applyGlassAppearance(GlassAppearance appearance) {
   GlassMaterial.blurScale = appearance.glassBlurScale;
   GlassMaterial.barFill = appearance.stickyFill;
   GlassMaterial.barBlurScale = appearance.stickyBlurScale;
+  GlassMaterial.modalFill = appearance.modalFill;
+  GlassMaterial.modalBlurScale = appearance.modalBlurScale;
   WidgetsBinding.instance.addPostFrameCallback((_) {
     void visit(RenderObject o) {
       o.markNeedsPaint();

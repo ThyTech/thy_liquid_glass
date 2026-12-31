@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:thy_liquid_glass/thy_liquid_glass.dart';
 
@@ -31,6 +33,16 @@ class _FiltersSheetState extends State<FiltersSheet> {
 
   int get _count => sampleStays.where(_f.matches).length;
 
+  /// Close button: a 44 dp glass circle whose center lies on the center of
+  /// the floating sheet's corner arc (radius 38), so it sits concentric in
+  /// the top right corner, 16 dp from the top and the side.
+  static const double _closeSize = 44;
+  static final double _closeInset =
+      GlassSheetSurface.floatingRadius.topRight.x - _closeSize / 2;
+
+  /// Height of the drag handle row drawn at the top of the header.
+  static const double _handleRow = 23;
+
   void _update(StayFilter f) => setState(() => _f = f);
 
   @override
@@ -45,6 +57,18 @@ class _FiltersSheetState extends State<FiltersSheet> {
       color: ink,
     );
     final count = _count;
+    final titleStyle = text.headlineSmall?.copyWith(
+      fontWeight: FontWeight.w700,
+      color: ink,
+    );
+    // Title line centered on the close button, never under the handle.
+    final titleLine =
+        MediaQuery.textScalerOf(context).scale(titleStyle?.fontSize ?? 24) *
+        (titleStyle?.height ?? 1.2);
+    final titleTop = math.max(
+      _handleRow,
+      _closeInset + _closeSize / 2 - titleLine / 2,
+    );
 
     Widget group(String title, Widget child, {Widget? trailing}) => Padding(
       padding: const EdgeInsets.only(bottom: AppSpace.section),
@@ -72,41 +96,51 @@ class _FiltersSheetState extends State<FiltersSheet> {
         dark: dark,
         expand: false,
         divider: true,
-        header: Padding(
-          padding: const EdgeInsets.fromLTRB(
-            AppSpace.page + 4,
-            AppSpace.page,
-            AppSpace.page + 4,
-            AppSpace.group,
-          ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      s.filters,
-                      style: text.headlineSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: ink,
-                      ),
-                    ),
-                    Text(
-                      s.staysAvailable(count),
-                      style: text.bodyMedium?.copyWith(color: secondary),
-                    ),
-                  ],
-                ),
+        // The drag handle is drawn here (the sheet is opened without its
+        // own) so the close button can sit in the sheet's top right corner,
+        // concentric with the corner: as far from the top as from the side.
+        header: Stack(
+          children: [
+            Padding(
+              padding: EdgeInsets.fromLTRB(
+                AppSpace.page + 4,
+                titleTop,
+                _closeInset + _closeSize + AppSpace.tight,
+                AppSpace.group,
               ),
-              IconButton(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(s.filters, style: titleStyle),
+                  Text(
+                    s.staysAvailable(count),
+                    style: text.bodyMedium?.copyWith(color: secondary),
+                  ),
+                ],
+              ),
+            ),
+            Positioned(
+              top: 0,
+              left: 0,
+              right: 0,
+              child: GlassSheetSurface.dragHandle(dark: dark),
+            ),
+            Positioned(
+              top: _closeInset,
+              right: _closeInset,
+              child: IconButton(
                 tooltip: s.close,
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.close_rounded),
+                style: IconButton.styleFrom(
+                  fixedSize: const Size.square(_closeSize),
+                  minimumSize: const Size.square(_closeSize),
+                  padding: EdgeInsets.zero,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                icon: const Icon(Icons.close_rounded, size: 22),
               ),
-            ],
-          ),
+            ),
+          ],
         ),
         bodyBuilder: (_, _) => SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(

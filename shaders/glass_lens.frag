@@ -7,11 +7,11 @@ precision highp float;
 
 // Distorsi lensa kaca (nav bar & header tetap, semua Transparansi kaca):
 // - tengah: apa adanya (tanpa zoom);
-// - tepi: isi di bawah kaca tepat di tepi diperbesar ke arah dalam
-//   (melengkung, memanjang) seperti tepi kaca tebal. Isi yang baru masuk
-//   sedikit ke bawah kaca langsung tampak melengkung di tepinya, tidak
-//   hilang dulu. Hanya isi di bawah kaca yang dipakai, jadi isi di luar
-//   tidak muncul dua kali (tidak tampak kartu ganda);
+// - tepi: membiaskan seperti kaca tebal: bibir kaca menampilkan isi dari
+//   sedikit di luar tepinya, dipadatkan. Isi yang mendekat sudah tampak
+//   naik melengkung masuk ke tepi sebelum menyentuhnya, dan isi yang masuk
+//   ke bawah kaca tidak pernah hilang (pemetaan lama mengambil isi dari
+//   dalam kaca sehingga pita ~10 dp di tepi menyembunyikan isi);
 // - u_edges memilih tepi mana yang membias (mis. header: hanya tepi bawah);
 // - sedikit pendar warna (dispersi) di tepi.
 
@@ -21,8 +21,7 @@ uniform vec2 u_region;   // pojok kiri atas area lapisan (piksel layar)
 uniform vec2 u_screen;   // ukuran layar (piksel)
 uniform float u_radius;  // radius sudut (piksel)
 uniform float u_edge;    // lebar tepi yang membias (piksel)
-uniform float u_bend;    // pembesaran di tepi: 1 − u_bend = skala isi tepat
-                         // di tepi; < 1 agar tidak terlipat
+uniform float u_bend;    // seberapa jauh di luar tepi isi diambil (× u_edge)
 uniform vec4 u_edges;    // bobot tepi atas, kanan, bawah, kiri (0–1)
 uniform float u_debug;   // 1 = tandai area kaca merah (cek koordinat)
 uniform vec2 u_frame;    // pojok kiri atas GlassLensFrame terdekat (piksel
@@ -90,12 +89,11 @@ void main() {
   float w = u_edges.x * max(-n.y, 0.0) + u_edges.y * max(n.x, 0.0) +
       u_edges.z * max(n.y, 0.0) + u_edges.w * max(-n.x, 0.0);
 
-  // Tepi lensa: isi tepat di tepi tetap di tepi (tidak ada pita kosong) dan
-  // diperbesar ke arah dalam: piksel pada kedalaman t·u_edge mengambil isi
-  // dari kedalaman t·u_edge − u_bend·u_edge·t(1−t)², jadi isi yang baru
-  // masuk sedikit ke bawah kaca langsung tampak memanjang di tepinya.
-  // Menyambung mulus ke bagian dalam; u_bend < 1 menjaga urutan isi (tidak
-  // terlipat/cermin).
+  // Tepi lensa seperti kaca tebal yang membiaskan: makin dekat tepi, isi
+  // diambil makin ke luar kaca (sampai u_bend·u_edge di luar tepi) lalu
+  // dipadatkan ke bibir kaca. Isi yang mendekat sudah tampak melengkung
+  // masuk ke tepi sebelum menyentuhnya, dan isi yang masuk tidak pernah
+  // hilang. Selalu berurutan (tidak terlipat/cermin) untuk u_bend berapa pun.
   float t = clamp(-d / u_edge, 0.0, 1.0);
   float wk = clamp(w, 0.0, 1.0);
   float k = (1.0 - t) * (1.0 - t) * wk;
@@ -103,17 +101,13 @@ void main() {
     frag = pick(z);
     return;
   }
-  vec2 src = z + n * (u_bend * u_edge * t * k);
+  vec2 src = z + n * (u_bend * u_edge * k);
 
   // Satu piksel layar mencakup ~[comp] piksel isi searah normal: rata-rata
   // beberapa sampel di rentang itu agar halus (tidak bergerigi).
-  // Dispersi tipis di tepi: merah & biru sedikit bergeser berlawanan,
-  // makin kecil menuju tepi (paling jauh ¼ kedalaman isi yang diambil), agar
-  // tidak mengambil warna dari luar kaca (garis merah di tepi).
-  float depth = t * u_edge - u_bend * u_edge * t * k;
-  vec2 disp = n * min(2.0 * k, max(depth, 0.0) * 0.25);
-  float comp =
-      max(abs(1.0 - u_bend * (1.0 - t) * (1.0 - 3.0 * t) * wk), 0.25);
+  // Dispersi tipis di tepi: merah & biru sedikit bergeser berlawanan.
+  vec2 disp = n * (3.0 * k);
+  float comp = 1.0 + 2.0 * u_bend * (1.0 - t) * wk;
   vec4 acc = vec4(0.0);
   for (int i = 0; i < 6; i++) {
     vec2 q = src + n * ((float(i) + 0.5) / 6.0 - 0.5) * comp;

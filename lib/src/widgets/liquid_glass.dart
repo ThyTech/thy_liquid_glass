@@ -92,6 +92,13 @@ abstract final class GlassMaterial {
   static double barFill = 0.05;
   static double barBlurScale = 0.6;
 
+  /// Fill & blur multiplier of modal glass (modal sheets with their fixed
+  /// title and scroll bar, dialogs): the overlay glass of the Transparency,
+  /// at most that of 96% (`GlassAppearance.modalFill` / `modalBlurScale`).
+  /// Set by `LiquidGlassBuilder`.
+  static double modalFill = 0.24;
+  static double modalBlurScale = 0.43;
+
   /// Isi kaca sewarna tema (putih di tema terang, gelap di tema gelap) pada
   /// Transparansi kaca 90%: kontrol & panel di atas peta dan tab bar bawah.
   static const double themedFillMax = 0.60;

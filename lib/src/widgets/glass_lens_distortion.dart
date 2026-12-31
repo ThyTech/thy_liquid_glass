@@ -354,7 +354,7 @@ class _RenderLensLayer extends RenderBox {
     f(_screen.height);
     f(_radius * _dpr * k); // u_radius
     f(_edgeDepth * _dpr * k); // u_edge
-    f(0.8); // u_bend: isi tepat di tepi tampil 5× lebih panjang; < 1
+    f(0.6); // u_bend: tepi menampilkan isi 0,6 × u_edge di luarnya
     f(_edges.top); // u_edges
     f(_edges.right);
     f(_edges.bottom);

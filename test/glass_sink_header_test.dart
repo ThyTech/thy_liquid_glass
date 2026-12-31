@@ -79,4 +79,11 @@ void main() {
     expect(lens.enabled, isTrue);
     expect(lens.edges, LensEdges.bottomOnly);
   });
+
+  test('bar lens band is as wide as the nav bar\'s, within 24-48 dp', () {
+    // Nav bar: 0.42 x its 64 dp height.
+    expect(GlassBar.lensDepthFor(64), closeTo(64 * 0.42, 1e-9));
+    expect(GlassBar.lensDepthFor(30), 24);
+    expect(GlassBar.lensDepthFor(200), 48);
+  });
 }

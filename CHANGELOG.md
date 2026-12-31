@@ -63,12 +63,19 @@
   glass (220 ms), so text entering the bar first passed unbent. The title
   glass of `GlassSinkHeader` uses the overlay fill (`GlassMaterial.barFill`)
   like sheets and fixed headers.
-* Lens edges (all glass: headers, nav bar, sheets, buttons, knobs) show
-  what is right at the edge, magnified inward, instead of a strip of what is
-  ~10 dp deeper. The old mapping hid content within that strip, so a card
-  slightly under a header looked cut straight with no bend; now it bends
-  into the glass as soon as it enters. The edge colour fringe stays inside
-  the glass (no red line along knob edges).
+* Lens edges (all glass: headers, nav bar, sheets, buttons, knobs) refract
+  like thick glass: the rim shows what lies just outside the edge (up to
+  0.6 × the edge depth), compressed, with a slightly stronger colour
+  fringe. Content approaching a header already bends up into its rim before
+  it touches it, and nothing under the glass is hidden. The old mapping
+  stretched content from ~10 dp inside the glass over the rim, which hid
+  anything within that strip (a card slightly under a header looked cut
+  straight).
+* The lens band along the bottom of fixed headers, a sheet's fixed title
+  and the scroll bar inside sheets is as wide as the nav bar's (0.42 × the
+  bar's height, 24–48 dp; `GlassBar.lensDepthFor`, `GlassBar(lensDepth:)`)
+  instead of a fixed 24 dp, so content entering bends as visibly as behind
+  the nav bar.
 * `GlassSinkHeader` (overlay header) masks its body only while the content
   fades under the title. It always pushed a mask layer before, so glass in
   the body (segmented thumb, slider thumb, buttons) blurred only the
@@ -96,6 +103,12 @@
     (`GlassAppearance.overlayFillFloor`; 100% → 0.20, 95% → 0.25,
     90% → 0.30), so sheets and dialogs read as the theme's glass (white in
     light, dark in dark) instead of the color of the page behind;
+  * modal glass (modal sheets with their fixed title and scroll bar,
+    dialogs) follows the setting only up to 96% and stays there above it
+    (`GlassAppearance.modalMaxTransparency`, `modalFill`, `modalBlurScale`;
+    `GlassMaterial.modalFill` / `modalBlurScale`), so forms and text on them
+    stay readable over any page while fixed headers and bars stay clearer;
+    `GlassBar(blurScale:)` for a bar with its own blur;
   * sheets, dialogs and fixed headers blur without the saturation boost
     (`glassFilterOf(saturate: false)`), which turned them blue over the
     light theme's page.

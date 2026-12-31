@@ -51,7 +51,30 @@ class GlassAppearance {
   /// [GlassMaterial.barFill]: [overlayFillFloor] plus the Transparency fill
   /// (100% → 0.20, 95% → 0.25, 90% → 0.30), so it follows the setting and
   /// the content behind keeps showing through.
-  double get stickyFill => overlayFillFloor + glassFill;
+  double get stickyFill => overlayFillAt(transparency);
+
+  /// Fill of modal glass (modal sheets with their fixed title and scroll
+  /// bar, dialogs), for [GlassMaterial.modalFill]: the overlay glass of the
+  /// Transparency, at most that of [modalMaxTransparency].
+  double get modalFill => overlayFillAt(modalTransparencyAt(transparency));
+
+  /// Blur multiplier of modal glass, for [GlassMaterial.modalBlurScale]: see
+  /// [modalFill].
+  double get modalBlurScale =>
+      overlayBlurScaleAt(modalTransparencyAt(transparency));
+
+  /// Highest Transparency modal glass follows: above it (97–100%) sheets
+  /// and dialogs stay at 96%, so forms and text on them stay readable over
+  /// any page while fixed headers and bars stay clearer. Below it they
+  /// follow the setting (90% = clearest text, as the Appearance sheet says).
+  static const int modalMaxTransparency = 96;
+
+  /// The Transparency modal glass uses at a setting of [t] percent.
+  static int modalTransparencyAt(int t) => math.min(t, modalMaxTransparency);
+
+  /// Fill of glass over moving content at a Transparency of [t] percent:
+  /// [overlayFillFloor] plus [fillAt].
+  static double overlayFillAt(int t) => overlayFillFloor + fillAt(t);
 
   /// Fill of glass over moving content at 100%, in the theme's color (white
   /// in light, dark in dark): the glass reads as the theme's glass instead

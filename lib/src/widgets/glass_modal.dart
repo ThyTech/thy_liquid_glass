@@ -653,11 +653,10 @@ class GlassSheetSurface extends StatelessWidget {
     // belakang terlihat, blur menjaga teks tetap terbaca.
     final solid = GlassMaterial.solid;
     // Tanpa blur: pekat penuh agar isi di belakang tidak terlihat samar.
-    // Modal: the overlay glass (GlassMaterial.barFill / barBlurScale): the
-    // Transparency fill like glass cards, blur thinning with it down to a
-    // light floor.
-    final double a1 = (solid || !blur) ? 1 : (fill ?? GlassMaterial.barFill);
-    final double a2 = (solid || !blur) ? 1 : (fill ?? GlassMaterial.barFill);
+    // Modal glass (GlassMaterial.modalFill / modalBlurScale): the overlay
+    // glass of the Transparency, at most that of 96%.
+    final double a1 = (solid || !blur) ? 1 : (fill ?? GlassMaterial.modalFill);
+    final double a2 = (solid || !blur) ? 1 : (fill ?? GlassMaterial.modalFill);
     Widget body = DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
@@ -698,7 +697,7 @@ class GlassSheetSurface extends StatelessWidget {
         filter: glassFilterOf(
           context,
           28,
-          scale: GlassMaterial.barBlurScale,
+          scale: GlassMaterial.modalBlurScale,
           saturate: false,
         ),
         child: body,
@@ -762,8 +761,9 @@ class _SheetScrollLens extends StatefulWidget {
 }
 
 class _SheetScrollLensState extends State<_SheetScrollLens> {
-  /// Lebar tepi yang membias (dp).
-  static const double _depth = 24;
+  /// Height of the bar, all of it refracting (dp): as wide as the band of
+  /// fixed headers ([GlassBar.lensDepthFor] a header ~86 dp tall).
+  static const double _depth = 36;
 
   bool _scrolled = false;
   Rect? _viewport;
@@ -818,6 +818,9 @@ class _SheetScrollLensState extends State<_SheetScrollLens> {
             child: IgnorePointer(
               child: GlassBar(
                 scrolled: _scrolled,
+                lensDepth: _depth,
+                fill: GlassMaterial.modalFill,
+                blurScale: GlassMaterial.modalBlurScale,
                 child: const SizedBox.expand(),
               ),
             ),
@@ -1010,9 +1013,10 @@ Future<T?> showAppModalBottomSheet<T>({
 
 /// Pengganti `showDialog`. In the glass look the dialog is a pane of glass
 /// like the macOS menus: only the page right behind the dialog is blurred,
-/// the rest of the page stays sharp under the barrier. Its tint follows the
-/// Transparency setting like glass cards and modal sheets, and its blur
-/// thins with it down to a light floor ([GlassMaterial.barBlurScale]).
+/// the rest of the page stays sharp under the barrier. Its tint and blur
+/// are the modal glass, like modal sheets: they follow the Transparency
+/// setting up to 96% and stay there above it ([GlassMaterial.modalFill],
+/// [GlassMaterial.modalBlurScale]).
 Future<T?> showAppDialog<T>({
   required BuildContext context,
   required WidgetBuilder builder,
@@ -1035,7 +1039,7 @@ Future<T?> showAppDialog<T>({
               // Blur only, like modal sheets: the theme's glass color.
               filter: glassFilter(
                 28,
-                scale: GlassMaterial.barBlurScale,
+                scale: GlassMaterial.modalBlurScale,
                 plain: true,
               ),
               child: builder(ctx),

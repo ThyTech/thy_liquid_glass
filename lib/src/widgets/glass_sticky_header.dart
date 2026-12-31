@@ -75,7 +75,11 @@ class _GlassStickyHeaderState extends State<GlassStickyHeader> {
                 setState(() => _height = value);
               }
             },
-            child: GlassBar(scrolled: _scrolled, child: widget.header),
+            child: GlassBar(
+              scrolled: _scrolled,
+              lensDepth: GlassBar.lensDepthFor(h ?? 0),
+              child: widget.header,
+            ),
           ),
         ),
       ],
@@ -183,6 +187,8 @@ class GlassBar extends StatelessWidget {
     this.frosted = true,
     this.edge = true,
     this.fill,
+    this.blurScale,
+    this.lensDepth,
   });
 
   final Widget child;
@@ -201,9 +207,36 @@ class GlassBar extends StatelessWidget {
   /// peta terang tidak membuat bar tampak terang di tema gelap).
   final double? fill;
 
+  /// Blur multiplier replacing [GlassMaterial.barBlurScale], e.g.
+  /// [GlassMaterial.modalBlurScale] for a bar inside a modal sheet.
+  final double? blurScale;
+
+  /// Width of the refracting band along the bottom edge (dp). Null: like
+  /// the nav bar's lens, [lensDepthFor] the bar's height when the bar is
+  /// given a height (e.g. an AppBar background), else 24.
+  final double? lensDepth;
+
+  /// Refracting band of a bar [height] dp tall, as wide as the nav bar's
+  /// (0.42 × its height) so content entering it bends as visibly, between
+  /// 24 and 48 dp so a tall header does not bend what is behind its title.
+  static double lensDepthFor(double height) =>
+      (height * 0.42).clamp(24.0, 48.0);
+
   @override
   Widget build(BuildContext context) {
     if (!glassOverlayOn(context)) return child;
+    if (lensDepth == null) {
+      return LayoutBuilder(
+        builder: (context, c) => _bar(
+          context,
+          c.hasBoundedHeight ? lensDepthFor(c.maxHeight) : 24,
+        ),
+      );
+    }
+    return _bar(context, lensDepth!);
+  }
+
+  Widget _bar(BuildContext context, double depth) {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final base = dark ? const Color(0xFF111827) : Colors.white;
     return TweenAnimationBuilder<double>(
@@ -217,7 +250,7 @@ class GlassBar extends StatelessWidget {
         // only the glass fades in. It fades out with the glass.
         enabled: scrolled || t > 0.01,
         edges: scrolled ? LensEdges.bottomOnly : LensEdges.bottomOnly * t,
-        depth: 24,
+        depth: depth,
         child: CustomPaint(
           foregroundPainter: edge ? _BarEdgePainter(t: t, dark: dark) : null,
           child: ClipRect(
@@ -228,7 +261,7 @@ class GlassBar extends StatelessWidget {
               filter: glassFilterOf(
                 context,
                 12 * t.clamp(0.01, 1.0),
-                scale: GlassMaterial.barBlurScale,
+                scale: blurScale ?? GlassMaterial.barBlurScale,
                 saturate: false,
               ),
               child: ColoredBox(
@@ -355,7 +388,11 @@ class GlassPinnedHeaderDelegate extends SliverPersistentHeaderDelegate {
     if (!glassOverlayOn(context)) {
       return ColoredBox(color: solidColor, child: content);
     }
-    return GlassBar(scrolled: overlapsContent, child: content);
+    return GlassBar(
+      scrolled: overlapsContent,
+      lensDepth: GlassBar.lensDepthFor(height),
+      child: content,
+    );
   }
 
   @override

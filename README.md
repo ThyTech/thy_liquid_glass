@@ -182,7 +182,9 @@ through, bent by the lens at the edges. Its blur thins with the setting down
 to the blur of 98% (`GlassAppearance.overlayBlurFloor`) so text behind never
 runs into its own text. Its fill is a light tint in the theme's color plus
 the Transparency fill (`GlassAppearance.overlayFillFloor`), so it reads as
-the theme's glass instead of the color behind. It becomes near-opaque when
+the theme's glass instead of the color behind. Modal sheets and dialogs follow
+the setting only up to 96% (`GlassAppearance.modalMaxTransparency`) and stay
+there above it, so text on them stays readable over any page. It becomes near-opaque when
 blur is off, so text stays readable on low-end devices.
 
 ## Platforms

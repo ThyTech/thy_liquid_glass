@@ -58,7 +58,9 @@ class _ExplorePageState extends State<ExplorePage> {
     final result = await showAppModalBottomSheet<StayFilter>(
       context: context,
       isScrollControlled: true,
-      showDragHandle: true,
+      // FiltersSheet draws the handle in its header (close button in the
+      // corner).
+      showDragHandle: false,
       builder: (_) => FiltersSheet(initial: _filter),
     );
     if (result != null && mounted) setState(() => _filter = result);

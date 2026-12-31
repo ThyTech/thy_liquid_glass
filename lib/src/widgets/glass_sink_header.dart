@@ -5,7 +5,7 @@ import 'package:flutter/rendering.dart';
 import '../theme/glass_colors.dart';
 import '../appearance/glass_appearance.dart';
 import 'glass_lens_distortion.dart';
-import 'glass_sticky_header.dart' show scrolledUnderFrom;
+import 'glass_sticky_header.dart' show GlassBar, scrolledUnderFrom;
 import 'liquid_glass.dart';
 
 /// Header tetap di atas isi yang di-scroll, dengan efek "tenggelam" yang
@@ -205,7 +205,7 @@ class _GlassSinkHeaderState extends State<GlassSinkHeader> {
                   edges: _scrolled
                       ? LensEdges.bottomOnly
                       : LensEdges.bottomOnly * t,
-                  depth: 24,
+                  depth: GlassBar.lensDepthFor(extent),
                   reach: 0,
                   child: const SizedBox.expand(),
                 ),
@@ -262,14 +262,17 @@ class _TitleGlass extends StatelessWidget {
   /// aplikasi).
   Widget _build(BuildContext context, int? percent) {
     final base = dark ? const Color(0xFF111827) : Colors.white;
-    // Overlay glass like sheets and fixed headers: the theme tint plus the
-    // Transparency fill (`GlassAppearance.stickyFill`).
-    final fill = percent == null
-        ? GlassMaterial.barFill
-        : GlassAppearance.overlayFillFloor + GlassAppearance.fillAt(percent);
-    final blurScale = percent == null
-        ? GlassMaterial.barBlurScale
-        : GlassAppearance.overlayBlurScaleAt(percent);
+    // Modal glass like the sheet it sits in: the overlay glass of the
+    // Transparency, at most that of 96% (`GlassAppearance.modalFill`).
+    final modal = percent == null
+        ? null
+        : GlassAppearance.modalTransparencyAt(percent);
+    final fill = modal == null
+        ? GlassMaterial.modalFill
+        : GlassAppearance.overlayFillAt(modal);
+    final blurScale = modal == null
+        ? GlassMaterial.modalBlurScale
+        : GlassAppearance.overlayBlurScaleAt(modal);
     return LayoutBuilder(
       builder: (context, box) => TweenAnimationBuilder<double>(
         tween: Tween(end: scrolled ? 1.0 : 0.0),
@@ -283,9 +286,9 @@ class _TitleGlass extends StatelessWidget {
           return GlassLensDistortion(
             enabled: true,
             edges: scrolled ? LensEdges.bottomOnly : LensEdges.bottomOnly * t,
-            // Setebal tepi nav bar (0,42 x tinggi), dibatasi agar judul
-            // sendiri tidak ikut melengkung.
-            depth: (box.maxHeight * 0.42).clamp(12.0, 28.0),
+            // As wide as the nav bar's band (0.42 × height), like fixed
+            // headers.
+            depth: GlassBar.lensDepthFor(box.maxHeight),
             reach: 0,
             child: ClipRect(
               child: BackdropFilter(
@@ -346,12 +349,12 @@ class _SinkGlass extends StatelessWidget {
               filter: glassFilterOf(
                 context,
                 14,
-                scale: GlassMaterial.barBlurScale,
+                scale: GlassMaterial.modalBlurScale,
                 saturate: false,
               ),
               child: ColoredBox(
                 color: (dark ? GlassColors.darkCard : Colors.white).withValues(
-                  alpha: GlassMaterial.barFill,
+                  alpha: GlassMaterial.modalFill,
                 ),
                 child: const SizedBox.expand(),
               ),
