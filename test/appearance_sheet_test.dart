@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -26,6 +27,7 @@ void main() {
           themeMode: mode,
           locale: locale,
           supportedLocales: const [Locale('en'), Locale('id')],
+          // ignore: deprecated_member_use
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
           home: Scaffold(
             body: Builder(

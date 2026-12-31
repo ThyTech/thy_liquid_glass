@@ -96,8 +96,9 @@ class GlassAppearance {
   /// [overlayBlurMaxTransparency] (about 0.15, sigma about 4 on a sheet), a
   /// light blur that still shows the colors and shapes behind clearly, bent
   /// by the lens at the edges, without text behind running into titles.
-  static final double overlayBlurFloor =
-      blurScaleAt(overlayBlurMaxTransparency);
+  static final double overlayBlurFloor = blurScaleAt(
+    overlayBlurMaxTransparency,
+  );
 
   /// [blurScaleAt] for glass over moving content: thins with the
   /// Transparency like glass cards, down to [overlayBlurFloor].

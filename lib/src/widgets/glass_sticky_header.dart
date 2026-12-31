@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 
@@ -227,10 +228,8 @@ class GlassBar extends StatelessWidget {
     if (!glassOverlayOn(context)) return child;
     if (lensDepth == null) {
       return LayoutBuilder(
-        builder: (context, c) => _bar(
-          context,
-          c.hasBoundedHeight ? lensDepthFor(c.maxHeight) : 24,
-        ),
+        builder: (context, c) =>
+            _bar(context, c.hasBoundedHeight ? lensDepthFor(c.maxHeight) : 24),
       );
     }
     return _bar(context, lensDepth!);

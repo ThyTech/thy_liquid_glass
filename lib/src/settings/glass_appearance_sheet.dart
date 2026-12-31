@@ -1,3 +1,4 @@
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../appearance/glass_appearance.dart';
@@ -156,9 +157,9 @@ class _GlassAppearanceSheetState extends State<GlassAppearanceSheet> {
           ],
         );
 
-        final titleStyle = Theme.of(context).textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.bold,
-        );
+        final titleStyle = Theme.of(
+          context,
+        ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold);
         // Fixed title; only the sections scroll and sink under the title
         // glass. The listener keeps the sheet's own scrolled-under bar off.
         final Widget content = SafeArea(

@@ -1,3 +1,14 @@
+## 0.1.1
+
+* Analyzer clean on Flutter 3.50 (full static analysis points on pub.dev):
+  Flutter 3.50 deprecates `package:flutter/material.dart` in favor of the
+  `material_ui` package. The package keeps importing
+  `package:flutter/material.dart` (with `// ignore: deprecated_member_use`),
+  because `material_ui` has its own `ThemeData`, `Theme` and routes: moving
+  now would break every app that still uses `package:flutter/material.dart`
+  and Flutter below 3.47. The move follows once apps have migrated.
+* No API or behavior changes.
+
 ## 0.1.0
 
 * First public version, extracted from a production app: glass widgets with
