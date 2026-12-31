@@ -1,3 +1,10 @@
+## 0.1.2
+
+* README: HD animated previews (WebP) of the sticky header, nav lens and
+  controls, plus a "Hold bubble" section showing a held and dragged nav
+  lens, segmented thumb, switch and slider.
+* No API or behavior changes.
+
 ## 0.1.1
 
 * Analyzer clean on Flutter 3.50 (full static analysis points on pub.dev):
