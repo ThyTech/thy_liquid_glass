@@ -51,9 +51,9 @@ simulator, Transparency 100%).
 
 <table>
 <tr>
-<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/sticky-header.gif" width="240" alt="Content scrolls under the glass header"><br><sub>Content scrolls under the glass header</sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/nav-lens.gif" width="240" alt="Nav bar lens moving between tabs"><br><sub>Nav bar lens moving between tabs</sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/controls.gif" width="240" alt="Segmented control, switches and sliders"><br><sub>Segmented control, switches and sliders</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/sticky-header.webp" width="240" alt="Content scrolls under the glass header"><br><sub>Content scrolls under the glass header</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/nav-lens.webp" width="240" alt="Nav bar lens moving between tabs"><br><sub>Nav bar lens moving between tabs</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/controls.webp" width="240" alt="Segmented control, switches and sliders"><br><sub>Segmented control, switches and sliders</sub></td>
 </tr>
 </table>
 
@@ -64,8 +64,8 @@ control (the circle marks the finger).
 
 <table>
 <tr>
-<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/nav-hold-bubble.gif" width="240" alt="Hold and drag the nav bar lens"><br><sub>Hold and drag the nav bar lens</sub></td>
-<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/controls-hold-bubble.gif" width="240" alt="Hold and drag the segmented thumb, switch and slider"><br><sub>Hold and drag the segmented thumb, switch and slider</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/nav-hold-bubble.webp" width="240" alt="Hold and drag the nav bar lens"><br><sub>Hold and drag the nav bar lens</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/controls-hold-bubble.webp" width="240" alt="Hold and drag the segmented thumb, switch and slider"><br><sub>Hold and drag the segmented thumb, switch and slider</sub></td>
 </tr>
 </table>
 
