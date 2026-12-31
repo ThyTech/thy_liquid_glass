@@ -1,0 +1,31 @@
+name: thy_liquid_glass
+description: "iOS 26 style Liquid Glass for Flutter: glass theme, buttons, slider, switch, segmented control, nav bar, sheets and lens distortion. Light & dark."
+version: 0.1.0
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+  flutter: ">=3.32.0"
+
+topics:
+  - glassmorphism
+  - liquid-glass
+  - ui
+  - theme
+  - widget
+
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.5.6
+  shimmer: ^4.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_localizations:
+    sdk: flutter
+
+flutter:
+  shaders:
+    - shaders/glass_lens.frag
