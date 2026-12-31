@@ -46,14 +46,11 @@ who turn glass off.
 
 ## Install
 
-The package is private: it is not on pub.dev. Add it from the ThyTech
-GitHub repository (your GitHub account needs access to it):
-
 ```sh
-flutter pub add 'thy_liquid_glass:{"git":{"url":"https://github.com/ThyTech/thy_liquid_glass.git","ref":"main"}}'
+flutter pub add thy_liquid_glass
 ```
 
-or in `pubspec.yaml`:
+To follow the latest unreleased changes, add it from GitHub instead:
 
 ```yaml
 dependencies:
@@ -63,10 +60,7 @@ dependencies:
       ref: main          # or a tag / commit to pin a version
 ```
 
-`flutter pub upgrade thy_liquid_glass` fetches the latest commit of `ref`.
-On CI, give the build access to the repository (e.g. a deploy key or a
-token in the git URL). The lens shader is declared by the package; the app
-needs nothing else.
+The lens shader is declared by the package; the app needs nothing else.
 
 ## Setup
 
@@ -270,6 +264,5 @@ cd example && flutter run
 
 ## License
 
-Copyright (c) 2026 ThyTech. All rights reserved. Using, copying or
-distributing this package needs written permission from ThyTech; see
-[LICENSE](LICENSE).
+MIT © 2026 ThyTech, see [LICENSE](LICENSE). Keep the copyright notice in
+copies of the package.
