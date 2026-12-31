@@ -87,9 +87,11 @@
   title, the nav bar, floating bars, modal sheets, dialogs) follows the
   Transparency setting instead of Transparency - 5, so the content behind
   keeps showing through, bent by the lens at the edges:
-  * blur thins with the setting down to a light floor
-    (`GlassAppearance.overlayBlurFloor`, sigma about 8 on a sheet), so text
-    behind never runs into titles and labels;
+  * blur thins with the setting down to the blur of 98%
+    (`GlassAppearance.overlayBlurFloor`, about 0.15, sigma about 4 on a
+    sheet; `overlayBlurMaxTransparency`), light enough to see the lens
+    distortion at the edges at 100%, so text behind never runs into titles
+    and labels;
   * fill is a tint in the theme's color plus the Transparency fill
     (`GlassAppearance.overlayFillFloor`; 100% → 0.20, 95% → 0.25,
     90% → 0.30), so sheets and dialogs read as the theme's glass (white in

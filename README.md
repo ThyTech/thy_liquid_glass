@@ -179,7 +179,7 @@ a.transparency;   // 90–100
 Floating or sticky glass (nav bar, headers, sheets, dialogs) follows the
 chosen Transparency like glass cards, so the content behind keeps showing
 through, bent by the lens at the edges. Its blur thins with the setting down
-to a light floor (`GlassAppearance.overlayBlurFloor`) so text behind never
+to the blur of 98% (`GlassAppearance.overlayBlurFloor`) so text behind never
 runs into its own text. Its fill is a light tint in the theme's color plus
 the Transparency fill (`GlassAppearance.overlayFillFloor`), so it reads as
 the theme's glass instead of the color behind. It becomes near-opaque when

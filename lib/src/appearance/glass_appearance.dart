@@ -63,11 +63,18 @@ class GlassAppearance {
   /// [overlayBlurScaleAt].
   double get stickyBlurScale => overlayBlurScaleAt(transparency);
 
-  /// Lowest blur multiplier of glass over moving content: a light blur
-  /// (sigma about 8 on a sheet) that still shows the colors and shapes
-  /// behind, bent by the lens at the edges, but no readable text. Without
-  /// any blur (100%) the text behind ran straight into titles and labels.
-  static const double overlayBlurFloor = 0.3;
+  /// Highest Transparency the blur of glass over moving content follows:
+  /// above it (99–100%) that glass keeps the blur of 98%. Without any blur
+  /// (100%) the text behind ran straight into titles and labels; the blur
+  /// of 97% (0.3) hid the lens distortion at the edges.
+  static const int overlayBlurMaxTransparency = 98;
+
+  /// Lowest blur multiplier of glass over moving content: the blur of
+  /// [overlayBlurMaxTransparency] (about 0.15, sigma about 4 on a sheet), a
+  /// light blur that still shows the colors and shapes behind clearly, bent
+  /// by the lens at the edges, without text behind running into titles.
+  static final double overlayBlurFloor =
+      blurScaleAt(overlayBlurMaxTransparency);
 
   /// [blurScaleAt] for glass over moving content: thins with the
   /// Transparency like glass cards, down to [overlayBlurFloor].
