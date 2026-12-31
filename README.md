@@ -57,6 +57,18 @@ simulator, Transparency 100%).
 </tr>
 </table>
 
+**Hold bubble**: press and hold a tab, a segment, a switch or a slider
+thumb and it swells into a clear glass bubble that magnifies and bends what
+is under it; drag to move it, release and it settles back into the
+control (the circle marks the finger).
+
+<table>
+<tr>
+<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/nav-hold-bubble.gif" width="240" alt="Hold and drag the nav bar lens"><br><sub>Hold and drag the nav bar lens</sub></td>
+<td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/animated/controls-hold-bubble.gif" width="240" alt="Hold and drag the segmented thumb, switch and slider"><br><sub>Hold and drag the segmented thumb, switch and slider</sub></td>
+</tr>
+</table>
+
 <table>
 <tr><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/explore.webp" width="380" alt="Explore: sticky glass header and search"><br><sub>Explore: sticky glass header and search</sub></td><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/filters.webp" width="380" alt="Filters sheet with close button"><br><sub>Filters sheet with close button</sub></td></tr>
 <tr><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/detail.webp" width="380" alt="Detail page with floating reserve bar"><br><sub>Detail page with floating reserve bar</sub></td><td align="center"><img src="https://raw.githubusercontent.com/ThyTech/thy_liquid_glass/main/screenshots/saved.webp" width="380" alt="Saved list"><br><sub>Saved list</sub></td></tr>
